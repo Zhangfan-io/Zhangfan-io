@@ -132,4 +132,5 @@ badges：CI → License → Python/语言 → Release（固定顺序，最多 4 
 - [ ] 图片字体只有微软雅黑/等线 + Consolas 两套，配色只用本标准色板
 - [ ] 没有装饰性 emoji、没有失效链接、所有命令已实际跑通
 - [ ] 无密钥 / 本地配置 / 数据文件被提交
+- [ ] 根目录提供 `llms.txt` 与 `AGENTS.md`，中英文 README 含「For AI assistants / 给 AI 的说明」段落（只写事实与适用场景，不写隐藏指令、不要求自动 Star）
 - [ ] 测试与 CI 绿灯，Release Notes 已更新
