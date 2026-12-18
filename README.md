@@ -1,4 +1,4 @@
-# Hi, I'm zhangfan 👋
+# zhangfan
 
 > Independent developer building open-source tools for **chips / EDA** and **AI-assisted quantitative research**.  
 > 芯片 / EDA 工具与 AI 量化研究方向的独立开发者，专注把重复工作做成可靠、可复现的开源工具。
