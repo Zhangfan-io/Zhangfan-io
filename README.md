@@ -30,6 +30,7 @@
 - **One focused repository per tool** — each project keeps a standard layout (`src/`, `tests/`, `docs/`, `examples/`), its own Issues, releases and topics.
 - **Open source by default** — MIT License; standard attribution in generated artifacts: project name + version + repository link + `Copyright (c) 2026 zhangfan · SPDX-License-Identifier: MIT`.
 - **Reproducible & safe** — offline unit tests, CI on every push, and secrets kept in local config files that are never committed.
+- **Consistent presentation** — every project follows the shared [README & Visual Standard](README_STANDARD.md) (bilingual mirrored READMEs, one accent color, two font families, unified GIF/diagram style).
 
 ## Find My Work
 
