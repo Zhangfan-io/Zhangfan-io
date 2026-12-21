@@ -3,7 +3,8 @@
 本目录是 `Zhangfan-io` 所有开源项目视觉素材的**单一数据源**。
 
 - [`tokens.json`](tokens.json) — 字号、字体、颜色、画布与文件大小上限的机器可读定义
-- `sources/` — 架构图 SVG 源文件、演示 GIF 生成脚本（中英文各一套）
+- [`README_WRITING_PROMPT.md`](README_WRITING_PROMPT.md) — 给 AI 用的 README / 个人主页写作提示词（语气、加粗/代码框/表格限制、自检清单）
+- `sources/` — 架构图 SVG 源文件、演示 GIF 生成脚本、README 审计脚本（中英文各一套）
 
 ## 固定字号（像素）
 

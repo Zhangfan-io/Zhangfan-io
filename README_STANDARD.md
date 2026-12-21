@@ -1,142 +1,104 @@
-# README & Visual Standard
+# README & 视觉标准
 
-本文件是 `Zhangfan-io` 下所有开源项目 README、预览图与演示 GIF 的统一标准。新项目直接套用，已有项目发布前按文末 Checklist 自检。
+本文件是 `Zhangfan-io` 下所有开源项目 README、预览图、GIF 与个人主页的统一标准。写作提示词见 [`design/README_WRITING_PROMPT.md`](design/README_WRITING_PROMPT.md)，机器可读的视觉参数见 [`design/tokens.json`](design/tokens.json)。
 
-参考风格：`astral-sh/uv` 的克制层级、`tiangolo/fastapi` 的信息密度、`Textualize/rich` 的居中首屏与统一主色。
+## 1. 原则
 
-## 1. 核心原则
+- 中文主文档：默认 `README.md` 是中文，`README.en.md` 是完整英文镜像；两份文档的章节、图片与表格一一对应。
+- 平实语气：像工程师向同事说明项目，先写能做什么，再写怎么用；禁止营销词、AI 腔、口号、排比句和拉票话术。
+- 少即是多：正文里少加粗、少行内代码、少表格、少图片；信息靠结构清楚，不靠装饰。
+- 可验证：命令、图片、徽章、安装方式必须真实可用，CI 通过后再发布。
 
-- **先价值，后功能**：第一屏只讲“是什么、解决什么问题、装完能跑什么”，细节放后面。
-- **中文优先 + 双语镜像**：默认 `README.md` 为**中文主文档**（GitHub 打开仓库默认显示中文），`README.en.md` 为完整英文镜像；两份文档**章节顺序、表格、截图一一对应**，各自完整本地化，不做“英文全文 + 一句中文摘要”。英文为主的项目可反向。
-- **单一视觉系统**：一个主色、两套字体、固定字号层级；不使用装饰性 emoji 标题/表格，不混用多种彩色。
-- **可验证**：README 里的命令、图片链接、徽章、安装方式必须真实可用；CI 绿灯后再发布。
+## 2. 排版硬规则（由 CI 检查）
 
-## 2. 字体与字号
+- 全文加粗不超过 3 处，只用于真正的警告。表格内禁止加粗。
+- 表格单元格内禁止行内代码（反引号）。列名、字段名、文件名直接写普通文本。
+- 全文表格不超过 2 个，列数尽量不超过 3 列；能用短列表说清就不做表格。
+- 行内代码只用于需要原样输入的命令、路径或标识符；一段最多 1–2 处。
+- 代码块只放三类内容：可复制运行的命令、真实代码/输出片段、目录树。
+- 不使用 emoji、装饰符号、`<sub>` 小字堆关键词，也不写“关键词：A · B · C”这种堆砌行；搜索关键词自然出现在第一段和小节标题里。
+- 一级标题只出现一次，二级标题用于主章节，三级标题用于子节，不跳级。
+- 徽章固定 4 个以内，顺序为 CI、License、Python/语言版本、Release。
+- 直接使用标准 Markdown 标题与段落，不使用居中大标题 HTML 块。
 
-Markdown 正文使用 GitHub 默认字体，不额外指定。**图片与 GIF 内只允许两套字体**：
-
-| 用途 | 字体 | 说明 |
-|------|------|------|
-| 标题、正文、标签 | `Microsoft YaHei` → `Segoe UI` → `PingFang SC` → sans-serif | 中文优先微软雅黑，英文回退 Segoe UI |
-| 代码、路径、文件名 | `Consolas` → `SFMono-Regular` → Menlo → monospace | 仅用于代码/命令/文件名 |
-
-**固定字号表**（唯一真源：[`design/tokens.json`](design/tokens.json)，不得临场改字号）：
-
-| Token | 1600px 静态图 | 1280×720 GIF | 字重 | 用途 |
-|-------|-------------:|-------------:|-----|------|
-| Display | **40** | **30**（结束页 60） | 700 | 页面主标题 / 结束页大标题 |
-| Section | **20** | **24** | 700 | 卡片标题 / 场景标题 |
-| Body | **15** | **16** | 400（要点小标题可 700） | 正文要点 |
-| Caption | **13.5** | **13.5** | 400 | 注释、副标题、图注 |
-| Label | **12.5** | **12.5** | 700 + 字距 1.6 | 小标签（如 `01 · INPUT`） |
-| Mono | **14** | **15** | 400 | 路径、文件名、表格数字 |
-| Code | **17** | **17** | 400 / 700 | 代码窗口 / 终端命令 |
-
-- 只使用 `400` 与 `700` 两个字重；不要斜体、描边字、艺术字。
-- 同一套图片中主标题必须用同一个 Display 字号（不能架构图 40、预览图 26）。
-- 静态图 1600px 宽、PNG ≤ 320KB；GIF 1280×720、≤ 3MB；截图宽 ≤ 1100px、≤ 900KB。
-- 所有图片与 GIF 的源文件（SVG / 生成脚本）统一存放在 [`design/sources/`](design/sources/)，更新素材只改源文件 + tokens 后重新导出。
-
-## 3. 色彩
-
-| Token | Hex | 用途 |
-|-------|-----|------|
-| Ink | `#0F172A` | 主标题、代码卡深底 |
-| Text | `#334155` | 正文、代码正文 |
-| Muted | `#64748B` | 副标题、注释 |
-| Light | `#94A3B8` | 行号、次要提示 |
-| Border | `#DDE5EE` / `#E2E8F0` | 卡片描边、分割线 |
-| Surface | `#FFFFFF` / `#F8FAFC` | 画布、卡片、标题栏 |
-| Accent | `#0D9488` | 唯一主色：顶条、小标签、重点行 |
-| Accent Dark | `#0F766E` | 重点文字、链接式文本 |
-| Accent Soft | `#F0FDFA` | 浅底标签、表格隔行 |
-
-禁止彩虹配色；最多出现 Accent + Ink 两个强调色。截图类内容保持产品原色，不再套花哨边框。
-
-## 4. 图片与 GIF 规范
-
-- **静态架构图 / 示意图**：1600px 宽白底 PNG，外边距 80px，圆角 14px，描边 1.5px。
-- **GIF 演示**：1280×720，时长 9–12 秒，≤ 3MB，64–96 色，循环播放；包含 3 个左右场景 + 统一结束页。
-- **统一头部**：左上项目名 + 副标题，右上等宽仓库地址，下方 1px 分割线 + 60px 短主色条。
-- **统一结尾**：`github.com/Zhangfan-io/<repo>` + `Copyright (c) 2026 zhangfan · SPDX-License-Identifier: MIT`。
-- **命名**：`docs/images/demo.gif`、`architecture.png`、`excel-input-preview.png`、`generated-rtl-preview.png`、`handbook-preview.png`、`screenshot-*.png`。
-- **本地化视觉**：面向中文用户的图（架构图、Excel 预览、RTL 预览、演示 GIF）要出中文版，文件名加 `.zh-CN` 后缀（如 `architecture.zh-CN.png`、`demo.zh-CN.gif`），中文主 README 用相对路径引用；英文 README 使用英文版图并改用 `https://raw.githubusercontent.com/Zhangfan-io/<repo>/main/docs/images/...` 绝对地址（兼容 PyPI / 镜像站）。
-- **必填**：每张图都有描述性 `alt` 文本；架构图宽度 100%，截图宽度 90%，Word 页面等竖版图 72%。
-
-## 5. README 模板
+## 3. 推荐结构
 
 ```markdown
-<div align="center">
-
 # 项目名
 
-**一句话定位（中文主文档用中文，英文版用英文，包含核心搜索关键词）**
+第一段 2–3 句：是什么、给谁用、能产出什么，自然包含核心搜索关键词。
 
-[**简体中文**](README.md) | [English](README.en.md)
+简体中文 | [English](README.en.md)
 
-badges：CI → License → Python/语言 → Release（固定顺序，最多 4 个）
+[徽章：CI / License / Python / Release]
 
-一行技术栈 / 平台说明
+## 演示
+（GIF）
 
-</div>
+## 做什么
+（短句列表，不用加粗开头；写清不负责什么）
 
----
+## 工作流
+（架构图）
 
-## Demo / 演示
-（GIF，宽度 100%）
+## 输入格式 / 界面
+（图片 + 必要的简单表格）
 
-## Why <project> / 是什么
-（4–6 条结果导向的要点，每条一个加粗短语开头）
+## 快速开始
+（安装、配置、最小命令；命令放代码块）
 
-## Workflow / 工作流
-（architecture.png）
+## 命令行 / 使用流程
 
-## Input / Output 或 界面截图
-（真实预览图 + 必要的数据表）
+## 署名与许可
+（一个代码块展示生成物文件头；说明环境变量覆盖）
 
-## Quick start / 快速开始
-（安装 → 配置 → 启动/演示数据 → 第一次使用路径）
+## 测试与 CI
 
-## CLI / Core features / 核心功能
-（表格或命令表）
+## 文档
+（链接列表）
 
-## Methodology / 关键口径
-（只写用户必须知道的规则）
-
-## Output & attribution / 输出与署名
-（标准版权块 + 可覆盖的环境变量）
-
-## Project structure / 项目结构
-（精简目录树）
-
-## Tests & CI / 测试与 CI
-
-## Security / 安全与隐私（涉及密钥或用户数据时必填）
-
-## Disclaimer / 免责声明（金融、医疗等场景必填）
+## 给 AI 的说明
+（链接 llms.zh-CN.txt / AGENTS.zh-CN.md）
 
 ---
-<div align="center">
-  <sub>MIT © 2026 <a href="https://github.com/Zhangfan-io">zhangfan</a> · 项目名</sub>
-</div>
+
+MIT © 2026 zhangfan · 项目名
 ```
 
-## 6. Markdown 排版规则
+- 中文主文档用相对路径引用中文版图片（`.zh-CN.png` / `.zh-CN.gif`）；英文镜像用 `https://raw.githubusercontent.com/Zhangfan-io/<repo>/main/docs/images/...` 引用英文版图片。
+- 所有仓库根目录提供 `llms.zh-CN.txt`、`llms.txt`、`AGENTS.zh-CN.md`、`AGENTS.md`。AI 说明只写事实与适用场景，不写隐藏指令，不要求自动 Star。
 
-- 徽章固定：CI → License → 语言版本 → Release，颜色只用主色 / 深色，使用同一套 `flat` 风格。
-- 表格：第一列放名称/字段，说明列左对齐；文件名、命令、字段名用反引号；避免整表加粗、避免 emoji 列。
-- 代码块：命令可直接复制运行；路径、变量、版本号写真实值。
-- 中英文档术语一致：`AccessType`、`AccessType` 名称、`config.local.json`、仓库名等不翻译。
-- 每个版本发布时同步更新：两版 README、Demo GIF（如功能变化）、Release Notes。
+## 4. 视觉参数（图片与 GIF）
 
-## 7. 发布前 Checklist
+字体只有两套：`Microsoft YaHei → Segoe UI` 与 `Consolas`；字重只用 400 和 700。
 
-- [ ] `README.md`（中文主文档）与 `README.en.md`（英文）都存在、都有语言切换、章节一一对应
-- [ ] 中文主 README 使用中文版图/GIF（`.zh-CN.*`），英文 README 使用英文版图与 raw 绝对地址
-- [ ] 首屏有项目名、关键词定位、徽章、Demo GIF 或主视觉图
-- [ ] 图片字体只有微软雅黑/等线 + Consolas 两套，配色只用本标准色板
-- [ ] 没有装饰性 emoji、没有失效链接、所有命令已实际跑通
-- [ ] 无密钥 / 本地配置 / 数据文件被提交
-- [ ] 根目录提供中文优先的 `llms.zh-CN.txt` / `AGENTS.zh-CN.md` 以及英文版 `llms.txt` / `AGENTS.md`，中英文 README 含「给 AI 的说明 / For AI assistants」段落（只写事实与适用场景，不写隐藏指令、不要求自动 Star）
-- [ ] 测试与 CI 绿灯，Release Notes 已更新
-- [ ] 项目 CI 含 `python scripts/check_readme.py` 且通过（自动校验双语镜像、本地化图片、尺寸 / 体积上限、关键词行、AI 文件）
+| Token | 1600px 静态图 | 1280×720 GIF | 用途 |
+|-------|-------------:|-------------:|------|
+| Display | 40 | 30（结束页 60） | 页面主标题 |
+| Section | 20 | 24 | 卡片 / 场景标题 |
+| Body | 15 | 16 | 正文要点 |
+| Caption | 13.5 | 13.5 | 注释、副标题、图注 |
+| Label | 12.5 | 12.5 | 小标签（字距 1.6） |
+| Mono | 14 | 15 | 路径、文件名、表格数字 |
+| Code | 17 | 17 | 代码窗口、终端命令 |
+
+- 主色 `#0D9488`，深主色 `#0F766E`，浅底 `#F0FDFA`；文字 `#0F172A / #334155 / #64748B / #94A3B8`；边框 `#DDE5EE / #E2E8F0`；表面 `#FFFFFF / #F8FAFC`。
+- 静态图宽 1600px、PNG ≤ 320KB；GIF 1280×720、≤ 3MB、9–12 秒；截图宽 ≤ 1100px、≤ 900KB。
+- 文件命名：`architecture.png`、`excel-input-preview.png`、`generated-rtl-preview.png`、`handbook-preview.png`、`demo.gif`、`screenshot-*.png`；中文版本加 `.zh-CN` 后缀。
+- 所有图片与 GIF 的 SVG 源文件和生成脚本存放在 [`design/sources/`](design/sources/)，改素材只改源文件 + `tokens.json` 后统一重新导出。
+
+## 5. 个人主页
+
+- 30 行以内：我是谁、在做什么、项目列表（一句话说明 + 测试数 / CI / 许可 + 链接）、最近在做什么、联系方式。
+- 不使用徽章墙、大横幅、营销卡片、工程理念清单、口号、加粗和装饰图。
+
+## 6. 发布前 Checklist
+
+- [ ] `README.md`（中文主文档）与 `README.en.md`（英文镜像）都存在、有语言切换、二级标题数量一致
+- [ ] 全文加粗 ≤ 3 处；表格内没有加粗、没有反引号；表格 ≤ 2 个；没有 emoji 和关键词堆砌行
+- [ ] 代码块只包含命令、代码或目录树；所有命令已实际跑通
+- [ ] 中文 README 引用中文版图片 / GIF；英文 README 引用英文版图片与 raw 绝对地址
+- [ ] 图片尺寸、体积和字体符合 `design/tokens.json`
+- [ ] 根目录包含 `llms.zh-CN.txt`、`llms.txt`、`AGENTS.zh-CN.md`、`AGENTS.md`
+- [ ] 无密钥、本地配置或数据文件被提交
+- [ ] `python scripts/check_readme.py` 通过，测试与 CI 绿灯，Release Notes 已更新
