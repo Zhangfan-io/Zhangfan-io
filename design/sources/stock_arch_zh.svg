@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="760" viewBox="0 0 1600 760">
+  <style>
+    .sans { font-family: 'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif; }
+    .mono { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L8,3 z" fill="#94A3B8"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="760" fill="#FFFFFF"/>
+
+  <text x="80" y="88" class="sans" font-size="40" font-weight="700" fill="#0F172A">AI Stock Lab</text>
+  <text x="80" y="124" class="sans" font-size="18" fill="#64748B">提示词版本管理 · 批量 AI 研报 · 无未来信息行情 · 前复权组合回测</text>
+  <rect x="80" y="146" width="60" height="4" rx="2" fill="#0D9488"/>
+  <text x="1520" y="90" text-anchor="end" class="mono" font-size="14" fill="#94A3B8">github.com/Zhangfan-io/stock-ai-lab</text>
+
+  <!-- Web Workbench -->
+  <rect x="80" y="196" width="360" height="326" rx="14" fill="#FFFFFF" stroke="#DDE5EE" stroke-width="1.5"/>
+  <rect x="80" y="196" width="360" height="5" rx="2.5" fill="#0D9488"/>
+  <text x="108" y="236" class="sans" font-size="12.5" font-weight="700" letter-spacing="1.6" fill="#0D9488">WEB 工作台</text>
+  <text x="108" y="272" class="sans" font-size="20" font-weight="700" fill="#0F172A">单页工作台</text>
+  <text x="108" y="312" class="sans" font-size="15" font-weight="700" fill="#0F766E">01 股票列表</text>
+  <text x="108" y="336" class="sans" font-size="14" fill="#64748B">导入、清单、最近信号 / 评分 / 30 日收益</text>
+  <text x="108" y="380" class="sans" font-size="15" font-weight="700" fill="#0F766E">02 批量分析</text>
+  <text x="108" y="404" class="sans" font-size="14" fill="#64748B">提示词版本、对照分析、提示词成绩单</text>
+  <text x="108" y="448" class="sans" font-size="15" font-weight="700" fill="#0F766E">03 收益回测</text>
+  <text x="108" y="472" class="sans" font-size="14" fill="#64748B">报告库 / 清单 / CSV 选股，仓位与净值曲线</text>
+  <text x="108" y="502" class="mono" font-size="13" fill="#94A3B8">原生 JavaScript · Chart.js · FastAPI 模板</text>
+
+  <path d="M440 350 L510 350" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Backend -->
+  <rect x="520" y="196" width="470" height="326" rx="14" fill="#0F172A"/>
+  <text x="550" y="236" class="sans" font-size="12.5" font-weight="700" letter-spacing="1.6" fill="#5EEAD4">FASTAPI 后端</text>
+  <text x="550" y="272" class="sans" font-size="20" font-weight="700" fill="#FFFFFF">分析与回测引擎</text>
+  <text x="550" y="310" class="sans" font-size="15" fill="#CBD5E1">· 提示词模板在出过报告后锁定</text>
+  <text x="550" y="337" class="sans" font-size="15" fill="#CBD5E1">· 批量并发分析、停止与重跑失败</text>
+  <text x="550" y="364" class="sans" font-size="15" fill="#CBD5E1">· 无未来信息：数据截断到分析截止日</text>
+  <text x="550" y="391" class="sans" font-size="15" fill="#CBD5E1">· 前复权日线，次日开盘价买入</text>
+  <text x="550" y="418" class="sans" font-size="15" fill="#CBD5E1">· 逐日净值、回撤、基准与置信区间</text>
+  <text x="550" y="452" class="mono" font-size="13" fill="#94A3B8">SQLite · SQLAlchemy · 本地 config.local.json</text>
+
+  <path d="M990 300 L1060 260" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M990 400 L1060 438" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- External services -->
+  <rect x="1070" y="196" width="450" height="146" rx="14" fill="#FFFFFF" stroke="#DDE5EE" stroke-width="1.5"/>
+  <text x="1098" y="234" class="sans" font-size="18" font-weight="700" fill="#0F172A">DeepSeek API</text>
+  <text x="1098" y="266" class="sans" font-size="15" fill="#475569">OpenAI 兼容 SDK · 结构化研报 JSON</text>
+  <text x="1098" y="292" class="sans" font-size="15" fill="#475569">信号 · 综合评分 · 置信度</text>
+  <text x="1098" y="318" class="mono" font-size="13" fill="#94A3B8">密钥只保存在本地 config.local.json</text>
+
+  <rect x="1070" y="376" width="450" height="146" rx="14" fill="#FFFFFF" stroke="#DDE5EE" stroke-width="1.5"/>
+  <text x="1098" y="414" class="sans" font-size="18" font-weight="700" fill="#0F172A">AkShare 行情数据</text>
+  <text x="1098" y="446" class="sans" font-size="15" fill="#475569">日线（新浪 / 腾讯前复权）</text>
+  <text x="1098" y="472" class="sans" font-size="15" fill="#475569">指数（沪深 300、中证 500…）· 估值 · 财务</text>
+  <text x="1098" y="498" class="sans" font-size="15" fill="#475569">进程内缓存 + 按日磁盘缓存</text>
+
+  <!-- Outputs -->
+  <line x1="80" y1="570" x2="1520" y2="570" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="80" y="608" class="sans" font-size="12.5" font-weight="700" letter-spacing="1.6" fill="#0D9488">输出</text>
+  <text x="80" y="642" class="sans" font-size="15" fill="#0F172A">归档文本  *_01_RAW.txt · *_02_POST.txt · *_03_AI_*.txt</text>
+  <text x="80" y="668" class="mono" font-size="13.5" fill="#64748B">末尾：AI Stock Lab v1.0.0 · 仓库地址 · Copyright (c) 2026 zhangfan · SPDX-License-Identifier: MIT</text>
+  <text x="820" y="642" class="sans" font-size="15" fill="#0F172A">统一 10 列 CSV · 批量快照 CSV · SQLite 报告库</text>
+  <text x="820" y="668" class="sans" font-size="14" fill="#64748B">可重新导入、扩展列只追加；页脚与 OpenAPI 同样署名</text>
+
+  <line x1="80" y1="704" x2="1520" y2="704" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="80" y="736" class="sans" font-size="13.5" fill="#94A3B8">仅供研究与学习，不构成投资建议。</text>
+  <text x="1520" y="736" text-anchor="end" class="sans" font-size="13.5" fill="#94A3B8">MIT 许可 · zhangfan</text>
+</svg>

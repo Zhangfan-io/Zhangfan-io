@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="820" viewBox="0 0 1600 820">
+  <style>
+    .sans { font-family: 'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif; }
+    .mono { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; }
+  </style>
+  <rect width="1600" height="820" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="80" y="92" class="sans" font-size="40" font-weight="700" fill="#0F172A">regtools</text>
+  <text x="80" y="128" class="sans" font-size="18" fill="#64748B">Chip register compiler — from a single Excel / IR source to RTL, C headers, .vh macros and Word handbook</text>
+  <rect x="80" y="150" width="60" height="4" rx="2" fill="#0D9488"/>
+  <text x="1520" y="94" text-anchor="end" class="mono" font-size="14" fill="#94A3B8">github.com/Zhangfan-io/regtools</text>
+
+  <!-- Stage 1 -->
+  <rect x="80" y="205" width="315" height="196" rx="14" fill="#FFFFFF" stroke="#DDE5EE" stroke-width="1.5"/>
+  <rect x="80" y="205" width="315" height="5" rx="2.5" fill="#0D9488"/>
+  <text x="108" y="244" class="sans" font-size="12.5" font-weight="700" letter-spacing="1.6" fill="#0D9488">01 · INPUT</text>
+  <text x="108" y="280" class="sans" font-size="20" font-weight="700" fill="#0F172A">Register table</text>
+  <text x="108" y="316" class="sans" font-size="15" fill="#475569">Excel workbook (.xlsx / .xlsm)</text>
+  <text x="108" y="342" class="sans" font-size="15" fill="#475569">Canonical IR JSON</text>
+  <text x="108" y="376" class="mono" font-size="13.5" fill="#64748B">regs sheet · one row per field</text>
+
+  <path d="M395 303 L445 303" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrow)"/>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L8,3 z" fill="#94A3B8"/>
+    </marker>
+  </defs>
+
+  <!-- Stage 2 -->
+  <rect x="455" y="205" width="370" height="196" rx="14" fill="#FFFFFF" stroke="#DDE5EE" stroke-width="1.5"/>
+  <rect x="455" y="205" width="370" height="5" rx="2.5" fill="#0D9488"/>
+  <text x="483" y="244" class="sans" font-size="12.5" font-weight="700" letter-spacing="1.6" fill="#0D9488">02 · COMPILE</text>
+  <text x="483" y="280" class="sans" font-size="20" font-weight="700" fill="#0F172A">Validate &amp; normalize</text>
+  <text x="483" y="314" class="sans" font-size="15" fill="#475569">· Bit-range, overlap and keyword checks</text>
+  <text x="483" y="339" class="sans" font-size="15" fill="#475569">· Seven AccessType semantics</text>
+  <text x="483" y="364" class="sans" font-size="15" fill="#475569">· Hex address parsing · errors point to source rows</text>
+
+  <path d="M825 303 L875 303" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Stage 3 -->
+  <rect x="885" y="205" width="250" height="196" rx="14" fill="#0F172A"/>
+  <text x="913" y="244" class="sans" font-size="12.5" font-weight="700" letter-spacing="1.6" fill="#5EEAD4">03 · IR</text>
+  <text x="913" y="280" class="sans" font-size="20" font-weight="700" fill="#FFFFFF">Module IR</text>
+  <text x="913" y="316" class="sans" font-size="15" fill="#CBD5E1">registers · fields</text>
+  <text x="913" y="340" class="sans" font-size="15" fill="#CBD5E1">access · reset · base</text>
+  <text x="913" y="364" class="sans" font-size="15" fill="#CBD5E1">address width</text>
+
+  <!-- Bus to outputs -->
+  <path d="M1010 401 L1010 448 L241 448 L241 482" fill="none" stroke="#CBD5E1" stroke-width="1.8"/>
+  <path d="M1010 448 L543 448 L543 482" fill="none" stroke="#CBD5E1" stroke-width="1.8"/>
+  <path d="M1010 448 L1010 482" fill="none" stroke="#CBD5E1" stroke-width="1.8"/>
+  <path d="M1010 448 L1318 448 L1318 482" fill="none" stroke="#CBD5E1" stroke-width="1.8"/>
+  <circle cx="1010" cy="448" r="4" fill="#0D9488"/>
+
+  <!-- Output cards -->
+  <rect x="80" y="486" width="322" height="190" rx="14" fill="#FFFFFF" stroke="#DDE5EE" stroke-width="1.5"/>
+  <rect x="106" y="512" width="34" height="4" rx="2" fill="#0D9488"/>
+  <text x="106" y="554" class="sans" font-size="18" font-weight="700" fill="#0F172A">Verilog RTL</text>
+  <text x="106" y="584" class="mono" font-size="14" fill="#0F766E">*_apb_rf.v</text>
+  <text x="106" y="604" class="mono" font-size="14" fill="#0F766E">*_ahb_rf.v</text>
+  <text x="106" y="638" class="sans" font-size="14" fill="#64748B">APB and AHB-Lite register files</text>
+
+  <rect x="432" y="486" width="322" height="190" rx="14" fill="#FFFFFF" stroke="#DDE5EE" stroke-width="1.5"/>
+  <rect x="458" y="512" width="34" height="4" rx="2" fill="#0D9488"/>
+  <text x="458" y="554" class="sans" font-size="18" font-weight="700" fill="#0F172A">C header</text>
+  <text x="458" y="584" class="mono" font-size="14" fill="#0F766E">*_regs.h</text>
+  <text x="458" y="620" class="sans" font-size="14" fill="#64748B">CMSIS-style masks, positions,</text>
+  <text x="458" y="642" class="sans" font-size="14" fill="#64748B">Get / Set / Clr helpers</text>
+
+  <rect x="784" y="486" width="322" height="190" rx="14" fill="#FFFFFF" stroke="#DDE5EE" stroke-width="1.5"/>
+  <rect x="810" y="512" width="34" height="4" rx="2" fill="#0D9488"/>
+  <text x="810" y="554" class="sans" font-size="18" font-weight="700" fill="#0F172A">Verilog macro header</text>
+  <text x="810" y="584" class="mono" font-size="14" fill="#0F766E">*_rf.vh</text>
+  <text x="810" y="620" class="sans" font-size="14" fill="#64748B">declare · ports · connect · tieoff</text>
+  <text x="810" y="642" class="sans" font-size="14" fill="#64748B">Full-fanout, synthesis friendly</text>
+
+  <rect x="1136" y="486" width="384" height="190" rx="14" fill="#FFFFFF" stroke="#DDE5EE" stroke-width="1.5"/>
+  <rect x="1162" y="512" width="34" height="4" rx="2" fill="#0D9488"/>
+  <text x="1162" y="554" class="sans" font-size="18" font-weight="700" fill="#0F172A">Word handbook</text>
+  <text x="1162" y="584" class="mono" font-size="14" fill="#0F766E">*_regs.docx</text>
+  <text x="1162" y="620" class="sans" font-size="14" fill="#64748B">Bitfield map, field detail tables and</text>
+  <text x="1162" y="642" class="sans" font-size="14" fill="#64748B">register summary, ready to deliver</text>
+
+  <!-- Footer -->
+  <line x1="80" y1="726" x2="1520" y2="726" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="80" y="764" class="sans" font-size="14.5" fill="#64748B">Every generated artifact carries a standard banner:</text>
+  <text x="488" y="764" class="mono" font-size="14.5" fill="#0F172A">regtools v1.0.0 · repository link · Copyright (c) 2026 zhangfan · SPDX-License-Identifier: MIT</text>
+</svg>

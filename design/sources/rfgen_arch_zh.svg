@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="820" viewBox="0 0 1600 820">
+  <style>
+    .sans { font-family: 'Microsoft YaHei', 'Segoe UI', 'PingFang SC', sans-serif; }
+    .mono { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; }
+  </style>
+  <rect width="1600" height="820" fill="#FFFFFF"/>
+
+  <text x="80" y="92" class="sans" font-size="40" font-weight="700" fill="#0F172A">regtools</text>
+  <text x="80" y="128" class="sans" font-size="18" fill="#64748B">芯片寄存器代码生成器 —— 一份 Excel / IR 源文件，生成 RTL、C 头文件、.vh 宏与 Word 手册</text>
+  <rect x="80" y="150" width="60" height="4" rx="2" fill="#0D9488"/>
+  <text x="1520" y="94" text-anchor="end" class="mono" font-size="14" fill="#94A3B8">github.com/Zhangfan-io/regtools</text>
+
+  <!-- Stage 1 -->
+  <rect x="80" y="205" width="315" height="196" rx="14" fill="#FFFFFF" stroke="#DDE5EE" stroke-width="1.5"/>
+  <rect x="80" y="205" width="315" height="5" rx="2.5" fill="#0D9488"/>
+  <text x="108" y="244" class="sans" font-size="12.5" font-weight="700" letter-spacing="1.6" fill="#0D9488">01 · 输入</text>
+  <text x="108" y="280" class="sans" font-size="20" font-weight="700" fill="#0F172A">寄存器表</text>
+  <text x="108" y="316" class="sans" font-size="15" fill="#475569">Excel 工作簿（.xlsx / .xlsm）</text>
+  <text x="108" y="342" class="sans" font-size="15" fill="#475569">规范化 IR JSON</text>
+  <text x="108" y="376" class="mono" font-size="13.5" fill="#64748B">regs 工作表 · 一行一个字段</text>
+
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L8,3 z" fill="#94A3B8"/>
+    </marker>
+  </defs>
+  <path d="M395 303 L445 303" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Stage 2 -->
+  <rect x="455" y="205" width="370" height="196" rx="14" fill="#FFFFFF" stroke="#DDE5EE" stroke-width="1.5"/>
+  <rect x="455" y="205" width="370" height="5" rx="2.5" fill="#0D9488"/>
+  <text x="483" y="244" class="sans" font-size="12.5" font-weight="700" letter-spacing="1.6" fill="#0D9488">02 · 编译</text>
+  <text x="483" y="280" class="sans" font-size="20" font-weight="700" fill="#0F172A">校验与规范化</text>
+  <text x="483" y="314" class="sans" font-size="15" fill="#475569">· 位域范围、重叠与关键字检查</text>
+  <text x="483" y="339" class="sans" font-size="15" fill="#475569">· 七种 AccessType 语义</text>
+  <text x="483" y="364" class="sans" font-size="15" fill="#475569">· Hex 地址解析 · 错误定位到源行</text>
+
+  <path d="M825 303 L875 303" stroke="#94A3B8" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Stage 3 -->
+  <rect x="885" y="205" width="250" height="196" rx="14" fill="#0F172A"/>
+  <text x="913" y="244" class="sans" font-size="12.5" font-weight="700" letter-spacing="1.6" fill="#5EEAD4">03 · IR</text>
+  <text x="913" y="280" class="sans" font-size="20" font-weight="700" fill="#FFFFFF">Module IR</text>
+  <text x="913" y="316" class="sans" font-size="15" fill="#CBD5E1">寄存器 · 字段</text>
+  <text x="913" y="340" class="sans" font-size="15" fill="#CBD5E1">访问 · 复位 · 基址</text>
+  <text x="913" y="364" class="sans" font-size="15" fill="#CBD5E1">地址位宽</text>
+
+  <!-- Bus to outputs -->
+  <path d="M1010 401 L1010 448 L241 448 L241 482" fill="none" stroke="#CBD5E1" stroke-width="1.8"/>
+  <path d="M1010 448 L543 448 L543 482" fill="none" stroke="#CBD5E1" stroke-width="1.8"/>
+  <path d="M1010 448 L1010 482" fill="none" stroke="#CBD5E1" stroke-width="1.8"/>
+  <path d="M1010 448 L1318 448 L1318 482" fill="none" stroke="#CBD5E1" stroke-width="1.8"/>
+  <circle cx="1010" cy="448" r="4" fill="#0D9488"/>
+
+  <!-- Output cards -->
+  <rect x="80" y="486" width="322" height="190" rx="14" fill="#FFFFFF" stroke="#DDE5EE" stroke-width="1.5"/>
+  <rect x="106" y="512" width="34" height="4" rx="2" fill="#0D9488"/>
+  <text x="106" y="554" class="sans" font-size="18" font-weight="700" fill="#0F172A">Verilog RTL</text>
+  <text x="106" y="584" class="mono" font-size="14" fill="#0F766E">*_apb_rf.v</text>
+  <text x="106" y="604" class="mono" font-size="14" fill="#0F766E">*_ahb_rf.v</text>
+  <text x="106" y="638" class="sans" font-size="14" fill="#64748B">APB / AHB-Lite 寄存器文件</text>
+
+  <rect x="432" y="486" width="322" height="190" rx="14" fill="#FFFFFF" stroke="#DDE5EE" stroke-width="1.5"/>
+  <rect x="458" y="512" width="34" height="4" rx="2" fill="#0D9488"/>
+  <text x="458" y="554" class="sans" font-size="18" font-weight="700" fill="#0F172A">C 头文件</text>
+  <text x="458" y="584" class="mono" font-size="14" fill="#0F766E">*_regs.h</text>
+  <text x="458" y="620" class="sans" font-size="14" fill="#64748B">CMSIS 风格掩码、位偏移</text>
+  <text x="458" y="642" class="sans" font-size="14" fill="#64748B">Get / Set / Clr 辅助函数</text>
+
+  <rect x="784" y="486" width="322" height="190" rx="14" fill="#FFFFFF" stroke="#DDE5EE" stroke-width="1.5"/>
+  <rect x="810" y="512" width="34" height="4" rx="2" fill="#0D9488"/>
+  <text x="810" y="554" class="sans" font-size="18" font-weight="700" fill="#0F172A">Verilog 宏头</text>
+  <text x="810" y="584" class="mono" font-size="14" fill="#0F766E">*_rf.vh</text>
+  <text x="810" y="620" class="sans" font-size="14" fill="#64748B">declare · ports · connect · tieoff</text>
+  <text x="810" y="642" class="sans" font-size="14" fill="#64748B">全扇出端口，综合友好</text>
+
+  <rect x="1136" y="486" width="384" height="190" rx="14" fill="#FFFFFF" stroke="#DDE5EE" stroke-width="1.5"/>
+  <rect x="1162" y="512" width="34" height="4" rx="2" fill="#0D9488"/>
+  <text x="1162" y="554" class="sans" font-size="18" font-weight="700" fill="#0F172A">Word 寄存器手册</text>
+  <text x="1162" y="584" class="mono" font-size="14" fill="#0F766E">*_regs.docx</text>
+  <text x="1162" y="620" class="sans" font-size="14" fill="#64748B">位域缩略图、字段明细表与</text>
+  <text x="1162" y="642" class="sans" font-size="14" fill="#64748B">寄存器一览，可直接交付</text>
+
+  <!-- Footer -->
+  <line x1="80" y1="726" x2="1520" y2="726" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="80" y="764" class="sans" font-size="14.5" fill="#64748B">每个生成物都带标准署名：</text>
+  <text x="330" y="764" class="mono" font-size="14.5" fill="#0F172A">regtools v1.0.0 · 仓库地址 · Copyright (c) 2026 zhangfan · SPDX-License-Identifier: MIT</text>
+</svg>
