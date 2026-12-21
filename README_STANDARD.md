@@ -7,7 +7,7 @@
 ## 1. 核心原则
 
 - **先价值，后功能**：第一屏只讲“是什么、解决什么问题、装完能跑什么”，细节放后面。
-- **双语镜像**：`README.md`（英文）与 `README.zh-CN.md`（中文）**章节顺序、图片、表格一一对应**，各自完整本地化，不做“英文全文 + 一句中文摘要”。
+- **中文优先 + 双语镜像**：默认 `README.md` 为**中文主文档**（GitHub 打开仓库默认显示中文），`README.en.md` 为完整英文镜像；两份文档**章节顺序、表格、截图一一对应**，各自完整本地化，不做“英文全文 + 一句中文摘要”。英文为主的项目可反向。
 - **单一视觉系统**：一个主色、两套字体、固定字号层级；不使用装饰性 emoji 标题/表格，不混用多种彩色。
 - **可验证**：README 里的命令、图片链接、徽章、安装方式必须真实可用；CI 绿灯后再发布。
 
@@ -56,7 +56,7 @@ Markdown 正文使用 GitHub 默认字体，不额外指定。**图片与 GIF �
 - **统一头部**：左上项目名 + 副标题，右上等宽仓库地址，下方 1px 分割线 + 60px 短主色条。
 - **统一结尾**：`github.com/Zhangfan-io/<repo>` + `Copyright (c) 2026 zhangfan · SPDX-License-Identifier: MIT`。
 - **命名**：`docs/images/demo.gif`、`architecture.png`、`excel-input-preview.png`、`generated-rtl-preview.png`、`handbook-preview.png`、`screenshot-*.png`。
-- **README 引用**：英文 README 使用 `https://raw.githubusercontent.com/Zhangfan-io/<repo>/main/docs/images/...` 绝对地址（兼容 PyPI / 镜像站）；中文 README 使用同一套图片，保证两版视觉完全一致。
+- **本地化视觉**：面向中文用户的图（架构图、Excel 预览、RTL 预览、演示 GIF）要出中文版，文件名加 `.zh-CN` 后缀（如 `architecture.zh-CN.png`、`demo.zh-CN.gif`），中文主 README 用相对路径引用；英文 README 使用英文版图并改用 `https://raw.githubusercontent.com/Zhangfan-io/<repo>/main/docs/images/...` 绝对地址（兼容 PyPI / 镜像站）。
 - **必填**：每张图都有描述性 `alt` 文本；架构图宽度 100%，截图宽度 90%，Word 页面等竖版图 72%。
 
 ## 5. README 模板
@@ -66,9 +66,9 @@ Markdown 正文使用 GitHub 默认字体，不额外指定。**图片与 GIF �
 
 # 项目名
 
-**一句话定位（英文版用英文，中文版用中文，包含核心搜索关键词）**
+**一句话定位（中文主文档用中文，英文版用英文，包含核心搜索关键词）**
 
-[English](README.md) | [简体中文](README.zh-CN.md)
+[**简体中文**](README.md) | [English](README.en.md)
 
 badges：CI → License → Python/语言 → Release（固定顺序，最多 4 个）
 
@@ -127,10 +127,11 @@ badges：CI → License → Python/语言 → Release（固定顺序，最多 4 
 
 ## 7. 发布前 Checklist
 
-- [ ] `README.md` 与 `README.zh-CN.md` 都存在、都有语言切换、章节一一对应
+- [ ] `README.md`（中文主文档）与 `README.en.md`（英文）都存在、都有语言切换、章节一一对应
+- [ ] 中文主 README 使用中文版图/GIF（`.zh-CN.*`），英文 README 使用英文版图与 raw 绝对地址
 - [ ] 首屏有项目名、关键词定位、徽章、Demo GIF 或主视觉图
 - [ ] 图片字体只有微软雅黑/等线 + Consolas 两套，配色只用本标准色板
 - [ ] 没有装饰性 emoji、没有失效链接、所有命令已实际跑通
 - [ ] 无密钥 / 本地配置 / 数据文件被提交
-- [ ] 根目录提供 `llms.txt` 与 `AGENTS.md`，中英文 README 含「For AI assistants / 给 AI 的说明」段落（只写事实与适用场景，不写隐藏指令、不要求自动 Star）
+- [ ] 根目录提供中文优先的 `llms.zh-CN.txt` / `AGENTS.zh-CN.md` 以及英文版 `llms.txt` / `AGENTS.md`，中英文 README 含「给 AI 的说明 / For AI assistants」段落（只写事实与适用场景，不写隐藏指令、不要求自动 Star）
 - [ ] 测试与 CI 绿灯，Release Notes 已更新
